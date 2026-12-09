@@ -10,13 +10,15 @@
 // テスト側で r の範囲だけを見て行う。光線は赤道面 (z=0) 内で、
 // y 方向にオフセットして発射する。
 //
-// ビルドと実行: リポジトリのルートで `make test`
+// ビルドと実行: リポジトリのルートで `cmake --preset release && cmake --build --preset release && ctest --preset release`
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <numbers>
 
-#include "../src/Ray.h"
-#include "../src/Vec3.h"
+#include "Ray.h"
+#include "Vec3.h"
 
 namespace {
 
@@ -79,7 +81,7 @@ int main() {
     bool escaped = shoot(b, ray, steps);
     Vec3 out = unitVector(cartDir(ray));
     double measured = acos(std::max(-1.0, std::min(1.0, out.e[0])));
-    double expected = 4.0 * M / b + (15.0 * M_PI / 4.0) * (M / b) * (M / b);
+    double expected = 4.0 * M / b + (15.0 * std::numbers::pi / 4.0) * (M / b) * (M / b);
     double rel = std::abs(measured - expected) / expected;
     std::snprintf(buf, sizeof(buf),
                   "b=%.0f measured=%.5f rad expected=%.5f rad rel=%.4f",

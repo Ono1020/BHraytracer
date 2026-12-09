@@ -1,4 +1,5 @@
 #include <iostream>
+#include <numbers>
 #include <vector>
 #include <omp.h>
 
@@ -22,7 +23,7 @@ int main()
   Vec3 cameraDir = unitVector(lookat - cameraPos);
   Vec3 vup(0.0, 0.0, 1.0);
   const double focalLength = 2.0;
-  const double pov = 60 * M_PI / 180;
+  const double pov = 60.0 * std::numbers::pi / 180.0;
   const double aspectRatio = 1.0;
   // const double aspectRatio = 16.0 / 9.0;
   double cameraW = focalLength * tan(pov / 2.0) * 2; // camera width

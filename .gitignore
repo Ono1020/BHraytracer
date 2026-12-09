@@ -4,4 +4,7 @@
 *.png
 *.out
 *.txt
+!CMakeLists.txt
 .vscode/
+build/
+compile_commands.json
