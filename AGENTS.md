@@ -10,7 +10,7 @@
 ## 2. 物理モデルと単位系・前提
 
 - **計量**: Schwarzschild 計量（球面座標 $(t, r, \theta, \phi)$）
-- **単位系**: シュバルツシルト半径 $r_{\text{BH}} = 2M = 1$（したがって $M = 0.5$）
+- **単位系**: Schwarzschild 半径 $r_{\text{BH}} = 2M = 1$（したがって $M = 0.5$）
 - **主要パラメータ**（[`src/common.h`](src/common.h)）:
   - `rBH = 1`: 事象の地平線半径
   - `worldSize = 30`: 逃散判定半径

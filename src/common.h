@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-// 物理単位系: 光速 c = 1、シュバルツシルト半径 rBH = 2M = 1（よって質量 M = 0.5）
+// 物理単位系: 光速 c = 1、Schwarzschild 半径 rBH = 2M = 1（よって質量 M = 0.5）
 const int rBH = 1;            // 事象の地平線半径
 const double worldSize = 30;  // 遠方へ逃散したとみなす判定半径
 const double dLambda = 0.01;  // RK4 アフィンパラメータ λ の積分ステップ幅
