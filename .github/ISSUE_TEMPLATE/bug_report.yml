@@ -1,0 +1,40 @@
+name: バグ報告
+description: ビルドエラー、描画不具合、物理計算の異常などを報告します
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 現象
+      description: どのような問題が発生していますか？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 再現手順
+      description: 実行したコマンドや変更したパラメータを記載してください
+      placeholder: |
+        1. cmake --preset release
+        2. cmake --build --preset release --parallel
+        3. ./build/release/BHraytracer > out.ppm
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待される動作
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: 環境・ビルド構成
+      description: OS、コンパイラ、CMake バージョン、使用したプリセットなど
+      placeholder: |
+        - OS: Ubuntu 24.04
+        - Compiler: g++ 15.2.0
+        - Preset: release
+    validations:
+      required: false

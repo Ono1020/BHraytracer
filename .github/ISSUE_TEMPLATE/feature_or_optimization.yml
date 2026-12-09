@@ -1,0 +1,33 @@
+name: 機能追加・最適化提案
+description: 新機能（OpenGL 描画など）や最適化・リファクタリングを提案します
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目的・背景
+      description: 何を達成したいか、なぜ必要かを記載してください
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案内容
+      description: 具体的な設計案や変更対象ファイルなどを記載してください
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 物理精度・パフォーマンスへの影響
+      description: RK4 測地線積分の精度やテスト（test_geodesic）への影響があれば記載してください
+    validations:
+      required: false
+  - type: textarea
+    id: verification
+    attributes:
+      label: 検証方法
+      description: どのように動作・精度・性能を確認するか記載してください
+    validations:
+      required: false
