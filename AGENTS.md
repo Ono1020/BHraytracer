@@ -54,3 +54,19 @@ ctest --preset debug
    - 新規コード・変更箇所は `.clang-format`（2スペースインデント）に合わせてください。無関係な既存行への一括フォーマットは差分が大きくなるため避けてください。
 5. **非標準拡張を避ける**
    - `CMAKE_CXX_EXTENSIONS OFF`（C++20 標準準拠）を維持し、`M_PI` などの非標準マクロではなく `<numbers>` の `std::numbers::pi` 等を使用してください。
+6. **他人が読めるコメントを記載する**
+   - 新規コードや変更箇所では、処理の物理的意図・前提・数式との対応・座標系の定義などを第三者が読んで理解できるようコメントを適切に記載してください。
+
+## 6. 命名規則
+
+新規コードおよび段階的なリファクタリングでは、以下の命名規則に従ってください。
+
+- **ファイル名**:
+  - 単一クラスを主とするヘッダ・実装: `PascalCase`（例: `Ray.h`, `Ray.cpp`, `Vec3.h`, `Vec3.cpp`）
+  - 非クラス（定数・エントリポイント・テスト・ユーティリティ）: `snake_case`（例: `common.h`, `main.cpp`, `test_geodesic.cpp`）
+- **型名（`class` / `struct` / `enum`）**: `PascalCase`（例: `Ray`, `Vec3`）
+- **関数・メソッド名**: `lowerCamelCase`（例: `judgeCollision`, `unitVector`）
+- **変数・引数・メンバ変数・定数**: `lowerCamelCase`（例: `cameraPos`, `imageWidth`, `rBH`, `worldSize`）
+  - **物理・数学記号の例外**: 測地線方程式や計量に現れる記号（`r`, `theta`, `phi`, `dr`, `dtheta`, `dphi`, `d2r`, `E`, `f`, `M`, `L` 等）は数式との対応を優先し慣例表記を許容します。
+- **インクルードガード**: `#pragma once` を使用してください（先頭 `_` + 大文字の予約識別子による `#ifndef _..._` は使用しない）。
+- **既存公開シンボルの扱い**: `struct dd2`、`Vec3::length_squared()`、`thicknessTheta` などの既存公開シンボルは互換性維持のため当面据え置きとし、リファクタリング時に段階的に移行します。

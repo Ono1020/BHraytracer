@@ -1,13 +1,13 @@
-#ifndef _VEC3_H_
-#define _VEC3_H_
+#pragma once
 
-#include <iostream>
 #include <cmath>
+#include <iostream>
 
+// 3次元直交座標ベクトルおよび RGB 色表現（[0, 255]）に用いるクラス
 class Vec3
 {
 public:
-  double e[3];
+  double e[3]; // 成分 (x, y, z) または (R, G, B)
 
   Vec3();
   Vec3(double e0, double e1, double e2);
@@ -37,13 +37,16 @@ public:
     return *this *= 1 / t;
   }
 
+  // デバッグ用に各成分を標準出力へ表示する
   void displayInfo();
 
+  // ベクトルのユークリッドノルム（長さ）を返す
   double length() const
   {
     return sqrt(length_squared());
   }
 
+  // ノルムの2乗（平方根を取らないため距離比較等に利用）
   double length_squared() const
   {
     return e[0] * e[0] + e[1] * e[1] + e[2] * e[2];
@@ -66,6 +69,7 @@ inline Vec3 operator-(const Vec3 &u, const Vec3 &v)
   return Vec3(u.e[0] - v.e[0], u.e[1] - v.e[1], u.e[2] - v.e[2]);
 }
 
+// 要素ごとの積（アダマール積）
 inline Vec3 operator*(const Vec3 &u, const Vec3 &v)
 {
   return Vec3(u.e[0] * v.e[0], u.e[1] * v.e[1], u.e[2] * v.e[2]);
@@ -86,11 +90,13 @@ inline Vec3 operator/(Vec3 v, double t)
   return (1 / t) * v;
 }
 
+// 内積
 inline double dot(const Vec3 &u, const Vec3 &v)
 {
   return u.e[0] * v.e[0] + u.e[1] * v.e[1] + u.e[2] * v.e[2];
 }
 
+// 外積
 inline Vec3 cross(const Vec3 &u, const Vec3 &v)
 {
   return Vec3(u.e[1] * v.e[2] - u.e[2] * v.e[1],
@@ -98,9 +104,8 @@ inline Vec3 cross(const Vec3 &u, const Vec3 &v)
               u.e[0] * v.e[1] - u.e[1] * v.e[0]);
 }
 
+// 正規化された単位ベクトルを返す
 inline Vec3 unitVector(Vec3 v)
 {
   return v / v.length();
 }
-
-#endif /* _VEC3_H_ */
